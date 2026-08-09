@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Airport Runway Safety Platform</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>✈ Airport Runway Safety Platform</h1>
+    <p>Aircraft Ground Operations Monitoring Dashboard</p>
+</header>
+
+
+<main>
+
+    <!-- DASHBOARD CARDS -->
+
+    <section class="dashboard">
+
+        <div class="card">
+            <h3>Total Aircraft</h3>
+            <p id="aircraftCount">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Available Runways</h3>
+            <p id="runwayCount">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Runways</h3>
+            <p id="totalRunways">0</p>
+        </div>
+
+        <div class="card alert-card">
+            <h3>Active Alerts</h3>
+            <p id="alertCount">0</p>
+        </div>
+
+    </section>
+
+
+    <!-- AIRCRAFT -->
+
+    <section>
+
+        <h2>Aircraft Ground Operations</h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Flight</th>
+                    <th>Aircraft Type</th>
+                    <th>Status</th>
+                    <th>Gate</th>
+                    <th>Runway</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="aircraftTable"></tbody>
+
+        </table>
+
+    </section>
+
+
+    <!-- RUNWAYS -->
+
+    <section>
+
+        <h2>Runway Status</h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Runway</th>
+                    <th>Status</th>
+                    <th>Aircraft</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="runwayTable"></tbody>
+
+        </table>
+
+    </section>
+
+
+    <!-- ALERTS -->
+
+    <section>
+
+        <h2>Safety Alerts</h2>
+
+        <div id="alerts"></div>
+
+    </section>
+
+
+    <!-- ADD AIRCRAFT -->
+
+    <section>
+
+        <h2>Add Aircraft</h2>
+
+        <form id="aircraftForm">
+
+            <input
+                type="text"
+                id="flightNumber"
+                placeholder="Flight Number"
+                required
+            >
+
+            <input
+                type="text"
+                id="aircraftType"
+                placeholder="Aircraft Type"
+                required
+            >
+
+            <select id="aircraftStatus">
+
+                <option value="Parked">Parked</option>
+                <option value="Ready">Ready</option>
+                <option value="Taxiing">Taxiing</option>
+                <option value="Departed">Departed</option>
+
+            </select>
+
+            <input
+                type="text"
+                id="gate"
+                placeholder="Gate"
+            >
+
+            <input
+                type="text"
+                id="runway"
+                placeholder="Runway"
+            >
+
+            <button type="submit">
+                Add Aircraft
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- ADD ALERT -->
+
+    <section>
+
+        <h2>Create Safety Alert</h2>
+
+        <form id="alertForm">
+
+            <input
+                type="text"
+                id="alertMessage"
+                placeholder="Alert message"
+                required
+            >
+
+            <select id="alertSeverity">
+
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+                <option value="Critical">Critical</option>
+
+            </select>
+
+            <button type="submit">
+                Create Alert
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <p>
+        Intelligent Airport Runway Safety and Aircraft Ground Operations Platform
+    </p>
+
+</footer>
+
+
+<script src="/static/script.js"></script>
+
+</body>
+
+</html>

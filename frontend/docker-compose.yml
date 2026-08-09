@@ -1,0 +1,34 @@
+services:
+
+  backend:
+    build: .
+    container_name: airport_backend
+
+    ports:
+      - "5000:5000"
+
+    environment:
+      DB_HOST: db
+      DB_NAME: airportdb
+      DB_USER: airport
+      DB_PASSWORD: airport123
+      DB_PORT: 5432
+
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16
+    container_name: airport_database
+
+    environment:
+      POSTGRES_DB: airportdb
+      POSTGRES_USER: airport
+      POSTGRES_PASSWORD: airport123
+
+    volumes:
+      - airport_data:/var/lib/postgresql/data
+
+volumes:
+
+  airport_data:
